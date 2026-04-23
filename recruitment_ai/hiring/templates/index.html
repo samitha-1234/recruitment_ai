@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Home - AI Hiring{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Recent Jobs</h5>
+        <ul class="list-group">
+          {% for j in jobs %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold">{{ j.title }}</div>
+                  <small class="text-muted">{{ j.industry }} · Min Exp: {{ j.min_experience_years }}y</small>
+                </div>
+                <a class="btn btn-sm btn-outline-primary" href="/match/?pref={{ j.id }}">Match</a>
+              </div>
+            </li>
+          {% empty %}
+            <li class="list-group-item">No jobs yet</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">Recent Candidates</h5>
+        <ul class="list-group">
+          {% for c in candidates %}
+            <li class="list-group-item">
+              <div class="fw-semibold">{{ c.full_name }}</div>
+              <small class="text-muted">Exp: {{ c.experience_years }}y · {{ c.education }}</small>
+            </li>
+          {% empty %}
+            <li class="list-group-item">No candidates yet</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-4">
+  <a class="btn btn-lg btn-success" href="/match/">Run Matching</a>
+</div>
+{% endblock %}

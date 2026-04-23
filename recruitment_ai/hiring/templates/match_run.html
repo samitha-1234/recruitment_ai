@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Run Matching{% endblock %}
+{% block content %}
+<h3>Run Candidate-Job Matching</h3>
+<p class="text-muted">Total candidates in DB: <b>{{ candidates_count }}</b>. Current shortlist threshold: <b>{{ threshold }}</b></p>
+<form method="post" class="row gy-3">
+  {% csrf_token %}
+  <div class="col-md-8">
+    <label class="form-label">Choose a Job</label>
+    <select name="job_id" class="form-select" required>
+      {% for j in jobs %}
+        <option value="{{ j.id }}" {% if request.GET.pref|default:'' == j.id|stringformat:'s' %}selected{% endif %}>
+          {{ j.title }} ({{ j.industry }})
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Run Matching</button>
+  </div>
+</form>
+{% endblock %}

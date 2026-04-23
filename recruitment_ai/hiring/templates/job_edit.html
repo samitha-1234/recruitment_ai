@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Edit Job: {{ job.title }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" value="{{ job.title }}" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" class="form-control">{{ job.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Required Skills</label>
+      <textarea name="required_skills" class="form-control">{{ job.required_skills }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Minimum Experience (years)</label>
+      <input type="number" name="min_experience_years" value="{{ job.min_experience_years }}" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Education Requirements</label>
+      <input type="text" name="education_requirements" value="{{ job.education_requirements }}" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Responsibilities</label>
+      <textarea name="responsibilities" class="form-control">{{ job.responsibilities }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Industry</label>
+      <input type="text" name="industry" value="{{ job.industry }}" class="form-control">
+    </div>
+
+    <!-- ✅ Threshold Field -->
+    <div class="form-group">
+      <label>Threshold (0 - 1)</label>
+      <input type="number" step="0.01" min="0" max="1" name="threshold" value="{{ job.threshold }}" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+  </form>
+
+  <!-- Link to reprocess old candidates -->
+  <a href="{% url 'reprocess_matches' job.id %}" class="btn btn-warning mt-3">
+    Reprocess Candidates with New Threshold
+  </a>
+</div>
+{% endblock %}
